@@ -1,0 +1,48 @@
+np.array([1,2,3]) #to create an array
+print(array.ndim) #to check dimension
+print(array.shape) # to print shape
+print(array[1,1,1]) #, seperated acess index
+
+word = array[] + array[] # to concatinate the values
+
+we have array slicing same as list slicing
+print(array[start:stop:step])
+
+to acess 1st only 1st elementsin my array
+print(array[:,0])
+to acess where to start and stop
+print(array[:,1:3])
+lets say i need 1st row 2 elemsts and 2nd row elementsin
+print(array[0:2,0:2])
+
+scalar Arthemetic
+print(array+1) all arthematic operations
+
+vectorizeed math functions
+print(np.square(array))
+print(np.pi())
+print(np.round())
+
+area of a circle
+pi * r ** 2
+
+score = npm.array[100,24,55,66]
+print(score == 100)
+
+vectorized 
+score[score < 50] = 0
+print(score)
+
+broadcasting 
+2 array we have to create
+when u check the shapes either in both array shape should be same or 1
+
+aggregate functions
+print(np.sum(array))
+min , max std, var,mean,arg 
+
+print(np.sum(array , axis = 0)) it will add coloums if 1 it will add rows
+
+
+
+
