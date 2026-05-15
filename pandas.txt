@@ -882,3 +882,480 @@ print(concat_keys)
 append_data = pd.concat([df1, df5])
 
 print(append_data)
+
+import pandas as pd
+import numpy as np
+
+# =========================================================
+# CREATE DATAFRAME WITH NULL VALUES
+# =========================================================
+
+obesity_data = pd.DataFrame({
+    "Name": ["A", "B", "C", None],
+    "Age": [20, np.nan, 25, 30],
+    "Weight": [55, 65, np.nan, 80],
+    "City": ["Hyd", None, "Blr", "Chn"]
+})
+
+print(obesity_data)
+
+
+
+# =========================================================
+# CHECK NULL VALUES
+# =========================================================
+
+print(obesity_data.isnull())
+
+# OR
+
+print(obesity_data.isna())
+
+
+
+# =========================================================
+# CHECK NOT NULL VALUES
+# =========================================================
+
+print(obesity_data.notnull())
+
+# OR
+
+print(obesity_data.notna())
+
+
+
+# =========================================================
+# COUNT NULL VALUES COLUMN-WISE
+# =========================================================
+
+print(obesity_data.isnull().sum())
+
+
+
+# =========================================================
+# COUNT NULL VALUES ROW-WISE
+# =========================================================
+
+print(obesity_data.isnull().sum(axis=1))
+
+
+
+# =========================================================
+# TOTAL NULL VALUES IN ENTIRE DATAFRAME
+# =========================================================
+
+print(obesity_data.isnull().sum().sum())
+
+
+
+# =========================================================
+# CHECK IF ANY NULL VALUES EXIST
+# =========================================================
+
+print(obesity_data.isnull().any())
+
+
+
+# =========================================================
+# CHECK IF ALL VALUES ARE NULL
+# =========================================================
+
+print(obesity_data.isnull().all())
+
+
+
+# =========================================================
+# GET ROWS WITH NULL VALUES
+# =========================================================
+
+print(
+    obesity_data[
+        obesity_data.isnull().any(axis=1)
+    ]
+)
+
+
+
+# =========================================================
+# GET ROWS WITHOUT NULL VALUES
+# =========================================================
+
+print(
+    obesity_data[
+        obesity_data.notnull().all(axis=1)
+    ]
+)
+
+
+
+# =========================================================
+# DROP ROWS WITH NULL VALUES
+# =========================================================
+
+print(obesity_data.dropna())
+
+
+
+# =========================================================
+# DROP COLUMNS WITH NULL VALUES
+# =========================================================
+
+print(obesity_data.dropna(axis=1))
+
+
+
+# =========================================================
+# DROP ROWS ONLY IF ALL VALUES ARE NULL
+# =========================================================
+
+print(obesity_data.dropna(how="all"))
+
+
+
+# =========================================================
+# DROP ROWS IF ANY NULL VALUE EXISTS
+# =========================================================
+
+print(obesity_data.dropna(how="any"))
+
+
+
+# =========================================================
+# FILL NULL VALUES
+# =========================================================
+
+filled_data = obesity_data.fillna(0)
+
+print(filled_data)
+
+
+
+# =========================================================
+# FILL NULL VALUES COLUMN-WISE
+# =========================================================
+
+obesity_data["Age"] = obesity_data["Age"].fillna(
+    obesity_data["Age"].mean()
+)
+
+print(obesity_data)
+
+
+
+# =========================================================
+# FORWARD FILL
+# =========================================================
+
+print(obesity_data.fillna(method="ffill"))
+
+
+
+# =========================================================
+# BACKWARD FILL
+# =========================================================
+
+print(obesity_data.fillna(method="bfill"))
+
+
+
+# =========================================================
+# REPLACE NULL VALUES
+# =========================================================
+
+print(
+    obesity_data.replace(np.nan, "Missing")
+)
+
+
+
+# =========================================================
+# CHECK NUMBER OF NON-NULL VALUES
+# =========================================================
+
+print(obesity_data.count())
+
+
+
+# =========================================================
+# PERCENTAGE OF NULL VALUES
+# =========================================================
+
+print(
+    (obesity_data.isnull().sum() / len(obesity_data)) * 100
+)
+
+
+
+# =========================================================
+# SORT NULL VALUES
+# =========================================================
+
+print(
+    obesity_data.sort_values(
+        by="Age",
+        na_position="first"
+    )
+)
+
+print(
+    obesity_data.sort_values(
+        by="Age",
+        na_position="last"
+    )
+)
+
+import pandas as pd
+
+# =========================================================
+# CREATE DATAFRAME
+# =========================================================
+
+obesity_data = pd.DataFrame({
+    "Gender": ["Male", "Female", "Male", "Female", "Male"],
+    "Age": [20, 25, 30, 35, 40],
+    "Weight": [70, 60, 80, 65, 90],
+    "City": ["Hyd", "Blr", "Hyd", "Chn", "Blr"]
+})
+
+print(obesity_data)
+
+
+
+# =========================================================
+# WHAT IS GROUPBY?
+# =========================================================
+
+# groupby() groups similar values together
+
+# Syntax:
+# dataframe.groupby("column")
+
+
+
+# =========================================================
+# SIMPLE GROUPBY
+# =========================================================
+
+group = obesity_data.groupby("Gender")
+
+print(group)
+
+
+
+# =========================================================
+# GROUPBY + SUM
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].sum()
+)
+
+
+
+# =========================================================
+# GROUPBY + MEAN
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Age"].mean()
+)
+
+
+
+# =========================================================
+# GROUPBY + COUNT
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Age"].count()
+)
+
+
+
+# =========================================================
+# GROUPBY + MIN
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].min()
+)
+
+
+
+# =========================================================
+# GROUPBY + MAX
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].max()
+)
+
+
+
+# =========================================================
+# GROUPBY + MULTIPLE AGGREGATIONS
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].agg(
+        ["sum", "mean", "min", "max", "count"]
+    )
+)
+
+
+
+# =========================================================
+# GROUPBY MULTIPLE COLUMNS
+# =========================================================
+
+print(
+    obesity_data.groupby(
+        ["Gender", "City"]
+    )["Weight"].sum()
+)
+
+
+
+# =========================================================
+# GROUPBY ALL NUMERIC COLUMNS
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender").sum()
+)
+
+
+
+# =========================================================
+# USING agg()
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender").agg({
+        "Age": "mean",
+        "Weight": "max"
+    })
+)
+
+
+
+# =========================================================
+# MULTIPLE AGGREGATIONS FOR MULTIPLE COLUMNS
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender").agg({
+        "Age": ["min", "max", "mean"],
+        "Weight": ["sum", "mean"]
+    })
+)
+
+
+
+# =========================================================
+# RESET INDEX
+# =========================================================
+
+group_data = obesity_data.groupby("Gender")["Weight"].mean()
+
+print(group_data.reset_index())
+
+
+
+# =========================================================
+# SORT GROUPBY VALUES
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"]
+    .mean()
+    .sort_values()
+)
+
+
+
+# =========================================================
+# FILTER GROUPS
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")
+    .filter(lambda x: x["Weight"].mean() > 70)
+)
+
+
+
+# =========================================================
+# TRANSFORM
+# =========================================================
+
+# Adds group mean to each row
+
+obesity_data["Average_Weight"] = (
+    obesity_data.groupby("Gender")["Weight"]
+    .transform("mean")
+)
+
+print(obesity_data)
+
+
+
+# =========================================================
+# SIZE vs COUNT
+# =========================================================
+
+# size() counts all rows
+print(
+    obesity_data.groupby("Gender").size()
+)
+
+# count() ignores null values
+print(
+    obesity_data.groupby("Gender").count()
+)
+
+
+
+# =========================================================
+# MOST IMPORTANT AGGREGATIONS
+# =========================================================
+
+# sum()
+# mean()
+# count()
+# min()
+# max()
+# std()
+# median()
+# var()
+
+
+
+# =========================================================
+# STANDARD DEVIATION
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].std()
+)
+
+
+
+# =========================================================
+# MEDIAN
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].median()
+)
+
+
+
+# =========================================================
+# VARIANCE
+# =========================================================
+
+print(
+    obesity_data.groupby("Gender")["Weight"].var()
+)
